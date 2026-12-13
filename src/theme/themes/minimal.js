@@ -1,0 +1,36 @@
+/** MOCKUP 2 · MODERN MINIMAL — bianco, verde scuro, grigio chiaro, salvia */
+export default {
+  id: 'minimal',
+  number: 2,
+  name: 'Modern Minimal',
+  tagline: 'Moderno, pulito, contemporaneo',
+  description:
+    'Sans-serif deciso, griglie rigorose e molto bianco. Schede prodotto essenziali e navigazione ridotta al minimo.',
+  colors: {
+    bg: '#FFFFFF',
+    surface: '#F4F5F3',
+    surfaceAlt: '#E9EDE8',
+    ink: '#0F1E16',
+    inkMuted: '#5D6862',
+    line: '#E2E6E1',
+    primary: '#173B2B',
+    primaryHover: '#0F2A1E',
+    primaryInk: '#FFFFFF',
+    accent: '#B3C7AF',
+    accentInk: '#0F1E16',
+    dark: '#173B2B',
+    darkInk: '#FFFFFF',
+    darkMuted: '#9DB3A4',
+    light: '#FFFFFF',
+    lightInk: '#0F1E16',
+  },
+  fonts: {
+    display: '"Inter Tight", "Inter", system-ui, sans-serif',
+    body: '"Inter", system-ui, sans-serif',
+    accent: '"Inter Tight", system-ui, sans-serif',
+  },
+  radius: { btn: '10px', card: '18px', img: '14px', input: '10px' },
+  shadow: { card: 'none' },
+  button: { px: '1.4rem', py: '0.95rem', fs: '0.92rem', fw: 600, ls: '-0.005em', tt: 'none', bw: '1px' },
+  components: { stepper: 'boxed', productColumns: 4 },
+}

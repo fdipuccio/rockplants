@@ -1,0 +1,38 @@
+// Font self-hosted (nessuna richiesta esterna). Ogni tema dichiara in tokens.fonts
+// quale famiglia usare: per cambiare font basta importare qui il pacchetto e
+// aggiornare il token del tema.
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/600.css'
+import '@fontsource/cormorant-garamond/400-italic.css'
+import '@fontsource/cormorant-garamond/500-italic.css'
+import '@fontsource/jost/300.css'
+import '@fontsource/jost/400.css'
+import '@fontsource/jost/500.css'
+
+import '@fontsource/inter-tight/500.css'
+import '@fontsource/inter-tight/600.css'
+import '@fontsource/inter-tight/700.css'
+import '@fontsource/inter-tight/800.css'
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+
+import '@fontsource/fraunces/400.css'
+import '@fontsource/fraunces/600.css'
+import '@fontsource/fraunces/700.css'
+import '@fontsource/fraunces/400-italic.css'
+import '@fontsource/fraunces/600-italic.css'
+import '@fontsource/source-sans-3/400.css'
+import '@fontsource/source-sans-3/600.css'
+import '@fontsource/source-sans-3/700.css'
+import '@fontsource/caveat/500.css'
+import '@fontsource/caveat/600.css'
+
+import '@fontsource/bodoni-moda/400.css'
+import '@fontsource/bodoni-moda/500.css'
+import '@fontsource/bodoni-moda/400-italic.css'
+import '@fontsource/manrope/300.css'
+import '@fontsource/manrope/400.css'
+import '@fontsource/manrope/500.css'
+import '@fontsource/manrope/600.css'

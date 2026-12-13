@@ -1,0 +1,36 @@
+/** MOCKUP 4 · PREMIUM BOTANICAL — verde molto scuro, antracite, avorio, oro tenue */
+export default {
+  id: 'botanical',
+  number: 4,
+  name: 'Premium Botanical',
+  tagline: 'Elegante, sofisticato, contemporaneo',
+  description:
+    'Fotografie a tutta pagina, layout asimmetrico, serif editoriale e dettagli oro. Atmosfera da maison botanica.',
+  colors: {
+    bg: '#0E1813',
+    surface: '#15211B',
+    surfaceAlt: '#1D2A23',
+    ink: '#EEE8DA',
+    inkMuted: '#A3A797',
+    line: '#2E3B33',
+    primary: '#C4A56C',
+    primaryHover: '#D5B983',
+    primaryInk: '#0E1813',
+    accent: '#C4A56C',
+    accentInk: '#0E1813',
+    dark: '#1B1E1D',
+    darkInk: '#EEE8DA',
+    darkMuted: '#8E918A',
+    light: '#F2EDE2',
+    lightInk: '#1B1E1D',
+  },
+  fonts: {
+    display: '"Bodoni Moda", "Didot", Georgia, serif',
+    body: '"Manrope", system-ui, sans-serif',
+    accent: '"Bodoni Moda", Georgia, serif',
+  },
+  radius: { btn: '0px', card: '0px', img: '0px', input: '0px' },
+  shadow: { card: 'none' },
+  button: { px: '2.1rem', py: '1.05rem', fs: '0.72rem', fw: 600, ls: '0.24em', tt: 'uppercase', bw: '1px' },
+  components: { stepper: 'line', productColumns: 3 },
+}

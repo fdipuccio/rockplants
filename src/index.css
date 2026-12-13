@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+ * DESIGN TOKENS → UTILITY TAILWIND
+ * I valori reali vivono in src/theme/themes/*.js e vengono iniettati come
+ * variabili CSS (--c-*, --f-*, --r-*, --btn-*) da <ThemeScope>.
+ * Qui li esponiamo come utility semantiche: bg-surface, text-ink, font-display,
+ * rounded-card, ecc. I componenti NON contengono colori hardcoded.
+ */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-alt: var(--c-surface-alt);
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-ink: var(--c-primary-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-dark: var(--c-dark);
+  --color-dark-ink: var(--c-dark-ink);
+  --color-dark-muted: var(--c-dark-muted);
+  --color-light: var(--c-light);
+  --color-light-ink: var(--c-light-ink);
+
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --font-accent: var(--f-accent);
+
+  --radius-btn: var(--r-btn);
+  --radius-card: var(--r-card);
+  --radius-img: var(--r-img);
+  --radius-input: var(--r-input);
+
+  --shadow-card: var(--s-card);
+}
+
+/* Colori neutri della pagina indice (presentazione) */
+@theme {
+  --color-deck-bg: #f4f2ee;
+  --color-deck-ink: #1d1d1b;
+  --color-deck-muted: #77736b;
+  --color-deck-line: #dedad2;
+  --font-deck: "Inter Tight", "Inter", system-ui, sans-serif;
+}
+
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Pulsanti guidati dai token ---------- */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+    padding: var(--btn-py) var(--btn-px);
+    border-radius: var(--r-btn);
+    font-family: var(--btn-font, var(--f-body));
+    font-size: var(--btn-fs); font-weight: var(--btn-fw);
+    letter-spacing: var(--btn-ls); text-transform: var(--btn-tt);
+    line-height: 1.1; white-space: nowrap; cursor: pointer;
+    transition: background-color .25s, color .25s, border-color .25s, transform .25s;
+    border: var(--btn-bw) solid transparent;
+  }
+  .btn-primary { background: var(--c-primary); color: var(--c-primary-ink); border-color: var(--c-primary); }
+  .btn-primary:hover { background: var(--c-primary-hover); border-color: var(--c-primary-hover); }
+  .btn-outline { background: transparent; color: currentColor; border-color: currentColor; }
+  .btn-outline:hover { background: var(--c-primary); color: var(--c-primary-ink); border-color: var(--c-primary); }
+  .btn-accent { background: var(--c-accent); color: var(--c-accent-ink); border-color: var(--c-accent); }
+  .btn-link {
+    padding: .35em 0; border-radius: 0; border-width: 0 0 1px 0; border-color: currentColor; background: transparent;
+  }
+  .btn-sm { --btn-py: calc(var(--btn-py-base) * .78); --btn-px: calc(var(--btn-px-base) * .7); font-size: calc(var(--btn-fs-base) * .92); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Utility decorative */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.photo-warm { filter: sepia(.14) saturate(1.06) contrast(1.02); }
+.photo-deep { filter: saturate(.92) contrast(1.06) brightness(.94); }
+.text-balance { text-wrap: balance; }

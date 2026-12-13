@@ -1,0 +1,36 @@
+/** MOCKUP 1 · NATURAL ELEGANCE — verde oliva, beige, bianco caldo */
+export default {
+  id: 'natural',
+  number: 1,
+  name: 'Natural Elegance',
+  tagline: 'Naturale, raffinato, accogliente',
+  description:
+    'Serif elegante, fotografie grandi incorniciate da forme ad arco, tanta aria e dettagli organici. Calda ma mai lussuosa.',
+  colors: {
+    bg: '#FAF7F0',
+    surface: '#F1EBDF',
+    surfaceAlt: '#E6DDCB',
+    ink: '#2F3025',
+    inkMuted: '#6E6B5C',
+    line: '#DCD2BE',
+    primary: '#5F6B3A',
+    primaryHover: '#4C5630',
+    primaryInk: '#FAF7F0',
+    accent: '#B89466',
+    accentInk: '#2F3025',
+    dark: '#3D4327',
+    darkInk: '#F3EEE2',
+    darkMuted: '#BDBBA2',
+    light: '#FFFDF8',
+    lightInk: '#2F3025',
+  },
+  fonts: {
+    display: '"Cormorant Garamond", Georgia, serif',
+    body: '"Jost", system-ui, sans-serif',
+    accent: '"Cormorant Garamond", Georgia, serif',
+  },
+  radius: { btn: '999px', card: '28px', img: '24px', input: '999px' },
+  shadow: { card: '0 18px 40px -24px rgba(61, 67, 39, .35)' },
+  button: { px: '1.9rem', py: '1rem', fs: '0.95rem', fw: 500, ls: '0.02em', tt: 'none', bw: '1px' },
+  components: { stepper: 'pill', productColumns: 3 },
+}

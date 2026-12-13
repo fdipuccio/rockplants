@@ -1,0 +1,36 @@
+/** MOCKUP 3 · RUSTIC TRADITION — terracotta, verde bosco, crema, marrone */
+export default {
+  id: 'rustic',
+  number: 3,
+  name: 'Rustic Tradition',
+  tagline: 'Tradizionale, artigianale, autentico',
+  description:
+    'Impaginazione editoriale da giornale di bottega, carta e timbri, foto calde incorniciate come stampe. Familiare e sincera.',
+  colors: {
+    bg: '#F5EDDC',
+    surface: '#EFE3CA',
+    surfaceAlt: '#E5D3B2',
+    ink: '#3A2A1E',
+    inkMuted: '#6F5B48',
+    line: '#CDB58E',
+    primary: '#B0532D',
+    primaryHover: '#924323',
+    primaryInk: '#FFF8EC',
+    accent: '#2F4A32',
+    accentInk: '#F5EDDC',
+    dark: '#2E2219',
+    darkInk: '#F2E7D3',
+    darkMuted: '#BFA98C',
+    light: '#FFFBF2',
+    lightInk: '#3A2A1E',
+  },
+  fonts: {
+    display: '"Fraunces", Georgia, serif',
+    body: '"Source Sans 3", system-ui, sans-serif',
+    accent: '"Caveat", cursive',
+  },
+  radius: { btn: '3px', card: '3px', img: '2px', input: '3px' },
+  shadow: { card: '0 2px 0 rgba(58, 42, 30, .12), 0 14px 26px -18px rgba(58, 42, 30, .45)' },
+  button: { px: '1.6rem', py: '0.95rem', fs: '0.82rem', fw: 700, ls: '0.12em', tt: 'uppercase', bw: '2px' },
+  components: { stepper: 'square', productColumns: 3 },
+}
