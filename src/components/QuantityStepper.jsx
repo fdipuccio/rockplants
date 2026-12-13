@@ -28,16 +28,16 @@ const variants = {
   },
 }
 
-export default function QuantityStepper({ variant = 'boxed', initial = 1, className = '', size }) {
+export default function QuantityStepper({ variant = 'boxed', initial = 1, className = '', size, disabled = false }) {
   const [qty, setQty] = useState(initial)
   const v = variants[variant]
   return (
-    <div className={`inline-flex items-center justify-between select-none ${v.wrap} ${className}`}>
-      <button type="button" aria-label="Diminuisci quantità" onClick={() => setQty((q) => Math.max(1, q - 1))} className={`grid place-items-center transition-colors ${v.btn}`}>
+    <div className={`inline-flex items-center justify-between select-none ${v.wrap} ${disabled ? 'opacity-50' : ''} ${className}`}>
+      <button type="button" disabled={disabled} aria-label="Diminuisci quantità" onClick={() => setQty((q) => Math.max(1, q - 1))} className={`grid place-items-center transition-colors ${v.btn}`}>
         <Minus size={size ?? 16} />
       </button>
       <span className={`grid place-items-center text-center ${v.value}`} aria-live="polite">{qty}</span>
-      <button type="button" aria-label="Aumenta quantità" onClick={() => setQty((q) => q + 1)} className={`grid place-items-center transition-colors ${v.btn}`}>
+      <button type="button" disabled={disabled} aria-label="Aumenta quantità" onClick={() => setQty((q) => q + 1)} className={`grid place-items-center transition-colors ${v.btn}`}>
         <Plus size={size ?? 16} />
       </button>
     </div>

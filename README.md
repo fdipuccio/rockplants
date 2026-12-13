@@ -1,17 +1,24 @@
 # RockPlants — sito vivaio (base: tema Modern)
 
 Sito per un'azienda agricola/vivaio: catalogo fotografico, carrello e ordini via email (nessun pagamento online).
-**Stato attuale: Fasi 0 e 1** — la homepage Modern approvata, ripulita e suddivisa in componenti. Carrello, ordini, backend e dashboard sono ancora da realizzare (dati e prodotti sono dimostrativi).
+**Stato attuale: Fase 2** — catalogo reale: la homepage Modern legge prodotti e categorie da un Worker Cloudflare (D1 + R2), in locale. Carrello, ordini, dashboard e deploy sono ancora da realizzare. Nessuna risorsa Cloudflare viene creata: tutto gira in locale con `wrangler dev`.
 
-Stack: React 19 · Vite · Tailwind CSS 4 · React Router. Piattaforma prevista: Cloudflare (Workers + D1 + R2).
+Stack: React 19 · Vite · Tailwind CSS 4 · React Router · Cloudflare Workers (Static Assets) + D1 + R2.
 
-## Avvio
+## Avvio in locale
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # build di produzione in dist/
+npm run db:setup:local   # crea il DB locale, applica le migrazioni, carica i dati dimostrativi e le foto
+npm run dev              # sito su http://localhost:5173 (Vite) + API su http://localhost:8787 (Wrangler)
 ```
+
+Altri comandi: `npm start` (build + Worker che serve anche il sito, come in produzione), `npm run test:api` (con il Worker acceso), `npm run visual` (confronto grafico con la baseline), `npm run build`.
+
+## API (sola lettura, Fase 2)
+
+- `GET /api/categories` · `GET /api/products` — prezzi in centesimi interi, solo prodotti attivi.
+- `GET /img/<chiave>` — foto prodotto da R2 (cache immutabile, ETag).
 
 ## Struttura
 
@@ -23,7 +30,10 @@ src/
 ├── data/                     # contenuti (azienda, prodotti, categorie, testi, immagini) — separati dal design
 ├── theme/                    # design tokens: themes/modern.js → variabili CSS (ThemeScope) → utility Tailwind (index.css)
 └── index.css
-public/images/                # foto dimostrative (crediti in IMAGE_CREDITS.md)
+worker/                       # API Cloudflare Worker (routes/, lib/)
+migrations/                   # schema D1
+seed/                         # dati e foto dimostrativi (solo sviluppo)
+public/images/                # immagini di brand/categorie (crediti in IMAGE_CREDITS.md)
 ```
 
 I componenti non contengono colori fissi: colori, font, raggi e stile dei pulsanti si cambiano in `src/theme/themes/modern.js`.

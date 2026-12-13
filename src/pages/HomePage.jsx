@@ -1,3 +1,4 @@
+import CatalogProvider from '../api/CatalogProvider.jsx'
 import ThemeScope from '../theme/ThemeScope.jsx'
 import { defaultTheme } from '../theme/index.js'
 import Header from '../components/modern/Header.jsx'
@@ -11,15 +12,17 @@ import Footer from '../components/modern/Footer.jsx'
 export default function HomePage() {
   return (
     <ThemeScope theme={defaultTheme}>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Categories />
-        <Catalog />
-        <HowToOrder />
-      </main>
-      <Footer />
+      <CatalogProvider>
+        <Header />
+        <main>
+          <Hero />
+          <About />
+          <Categories />
+          <Catalog />
+          <HowToOrder />
+        </main>
+        <Footer />
+      </CatalogProvider>
     </ThemeScope>
   )
 }
