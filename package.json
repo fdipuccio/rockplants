@@ -1,5 +1,5 @@
 {
-  "name": "vivaio-mockups",
+  "name": "rockplants",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,19 +8,12 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "screenshots": "node scripts/screenshots.mjs",
-    "previews": "node scripts/previews.mjs"
+    "visual": "node scripts/visual.mjs / home && python3 -I scripts/visual-diff.py",
+    "visual:update": "node scripts/visual.mjs / home --update"
   },
   "dependencies": {
-    "@fontsource/bodoni-moda": "^5.3.1",
-    "@fontsource/caveat": "^5.3.1",
-    "@fontsource/cormorant-garamond": "^5.3.1",
-    "@fontsource/fraunces": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/inter-tight": "^5.3.1",
-    "@fontsource/jost": "^5.3.1",
-    "@fontsource/manrope": "^5.3.2",
-    "@fontsource/source-sans-3": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

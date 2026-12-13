@@ -1,11 +1,7 @@
-/** MOCKUP 2 · MODERN MINIMAL — bianco, verde scuro, grigio chiaro, salvia */
+/** TEMA PREDEFINITO "Modern" — bianco, verde scuro, grigio chiaro, salvia (approvato dal cliente) */
 export default {
-  id: 'minimal',
-  number: 2,
-  name: 'Modern Minimal',
-  tagline: 'Moderno, pulito, contemporaneo',
-  description:
-    'Sans-serif deciso, griglie rigorose e molto bianco. Schede prodotto essenziali e navigazione ridotta al minimo.',
+  id: 'modern',
+  name: 'Modern',
   colors: {
     bg: '#FFFFFF',
     surface: '#F4F5F3',

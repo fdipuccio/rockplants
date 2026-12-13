@@ -1,10 +1,7 @@
-import natural from './themes/natural.js'
-import minimal from './themes/minimal.js'
-import rustic from './themes/rustic.js'
-import botanical from './themes/botanical.js'
+import modern from './themes/modern.js'
 
-export const themes = [natural, minimal, rustic, botanical]
-export const themeById = Object.fromEntries(themes.map((t) => [t.id, t]))
+/** Tema predefinito del sito. In futuro gli override arriveranno dalle impostazioni salvate. */
+export const defaultTheme = modern
 
 /** Converte un oggetto tema in variabili CSS (consumate da index.css). */
 export function themeToCssVars(t) {

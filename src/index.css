@@ -37,15 +37,6 @@
   --shadow-card: var(--s-card);
 }
 
-/* Colori neutri della pagina indice (presentazione) */
-@theme {
-  --color-deck-bg: #f4f2ee;
-  --color-deck-ink: #1d1d1b;
-  --color-deck-muted: #77736b;
-  --color-deck-line: #dedad2;
-  --font-deck: "Inter Tight", "Inter", system-ui, sans-serif;
-}
-
 html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body { margin: 0; }
 img { display: block; max-width: 100%; }
@@ -68,19 +59,10 @@ img { display: block; max-width: 100%; }
   .btn-outline { background: transparent; color: currentColor; border-color: currentColor; }
   .btn-outline:hover { background: var(--c-primary); color: var(--c-primary-ink); border-color: var(--c-primary); }
   .btn-accent { background: var(--c-accent); color: var(--c-accent-ink); border-color: var(--c-accent); }
-  .btn-link {
-    padding: .35em 0; border-radius: 0; border-width: 0 0 1px 0; border-color: currentColor; background: transparent;
-  }
   .btn-sm { --btn-py: calc(var(--btn-py-base) * .78); --btn-px: calc(var(--btn-px-base) * .7); font-size: calc(var(--btn-fs-base) * .92); }
 
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* Utility decorative */
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.photo-warm { filter: sepia(.14) saturate(1.06) contrast(1.02); }
-.photo-deep { filter: saturate(.92) contrast(1.06) brightness(.94); }
 .text-balance { text-wrap: balance; }
