@@ -1,5 +1,5 @@
 // Invio email tramite l'API HTTP di Resend (nessuna libreria, nessuna risorsa Cloudflare).
-// Configurazione (segreti, mai nel repository):  RESEND_API_KEY  e  MAIL_FROM (es. "Le Radici <ordini@dominio.it>").
+// Configurazione (segreti, mai nel repository):  RESEND_API_KEY  e  MAIL_FROM (es. "Rock Plants <ordini@dominio.it>").
 // Senza RESEND_API_KEY l'email NON viene inviata: in sviluppo (DEV_MAIL_ECHO=1) viene stampata nel log di wrangler.
 
 export const escapeHtml = (s) =>

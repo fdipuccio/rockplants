@@ -119,7 +119,7 @@ test('magic link: indirizzo estraneo non riceve nulla, quello del titolare entra
   const stranger = await (await post('/api/auth/request', { email: 'intruso@example.com' })).json()
   assert.ok(!stranger.devLink, 'un indirizzo non abilitato non deve generare un link')
 
-  const owner = await (await post('/api/auth/request', { email: 'ordini@leradici-demo.it' })).json()
+  const owner = await (await post('/api/auth/request', { email: 'ciro.brl79@gmail.com' })).json()
   if (!owner.devLink) return // senza DEV_MAIL_ECHO il link arriva solo per email: non verificabile qui
   const token = new URL(owner.devLink).searchParams.get('token')
 

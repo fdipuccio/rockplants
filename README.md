@@ -20,7 +20,7 @@ Altri comandi: `npm start` (build + Worker che serve anche il sito, come in prod
 - `POST /api/orders` — crea l'ordine. Il server ricalcola i prezzi dal listino e controlla disponibilità e quantità; limite di 5 ordini/ora per email; campo esca anti-bot; richiede `Content-Type: application/json` e Origin coerente.
 - Le email partono dopo la risposta e non bloccano l'ordine: lo stato di invio è salvato sull'ordine e visibile in `/admin`.
 - Invio tramite **Resend** (API HTTP). Servono il segreto `RESEND_API_KEY` e la variabile `MAIL_FROM`. In locale, senza chiave, le email vengono **stampate nel terminale di wrangler** (modalità `DEV_MAIL_ECHO`, attiva solo negli script `dev`). Per provare l'invio vero: copia `.dev.vars.example` in `.dev.vars`.
-- Titolare: `OWNER_EMAIL` (in `wrangler.jsonc`, ora un valore dimostrativo) riceve le notifiche ed è l'unico indirizzo abilitato al login.
+- Titolare: `OWNER_EMAIL` (in `wrangler.jsonc`, indirizzo del biglietto da visita) riceve le notifiche ed è l'unico indirizzo abilitato al login.
 
 ## Accesso del titolare (magic link)
 

@@ -34,8 +34,7 @@
     // Prefisso pubblico delle foto. In produzione potrà diventare il dominio R2 (es. https://img.dominio.it).
     "IMAGE_BASE_URL": "/img",
     // Email del titolare: riceve le notifiche d'ordine ed è l'UNICO indirizzo che può accedere con il magic link.
-    // Valore dimostrativo: da sostituire con quello reale.
-    "OWNER_EMAIL": "ordini@leradici-demo.it"
+    "OWNER_EMAIL": "ciro.brl79@gmail.com"
     // Da impostare in produzione (Fase 6/7): SITE_URL (https://dominio.it) e MAIL_FROM (mittente verificato su Resend).
     // RESEND_API_KEY è un SEGRETO: `wrangler secret put RESEND_API_KEY`, mai nel repository. In locale va in .dev.vars.
   }

@@ -1,6 +1,5 @@
-// Dati dell'azienda usati nelle email e indirizzo del sito. Valori dimostrativi: da sostituire con quelli reali
-// (company.name/email) e, in produzione, impostare SITE_URL e OWNER_EMAIL in wrangler.jsonc.
-export const company = { name: 'Le Radici', email: 'ordini@leradici-demo.it' }
+// Dati dell'azienda usati nelle email e indirizzo del sito. Dati reali da biglietto da visita. In produzione impostare SITE_URL e OWNER_EMAIL in wrangler.jsonc.
+export const company = { name: 'Rock Plants srls', email: 'ciro.brl79@gmail.com' }
 
 export const ownerEmail = (env) => (env.OWNER_EMAIL || company.email).trim().toLowerCase()
 

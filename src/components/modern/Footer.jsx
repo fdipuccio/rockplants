@@ -31,9 +31,9 @@ export default function Footer() {
             })}
           </div>
         </div>
-        <FooterCol title="Contatti" className="lg:col-span-3" items={[`${company.address}, ${company.city}`, company.phone, company.email]} />
+        <FooterCol title="Contatti" className="lg:col-span-3" items={[`${company.address}, ${company.city}`, company.email, `PEC: ${company.pec}`]} />
         <FooterCol title="Orari" className="lg:col-span-3" items={company.hours.map((h) => `${h.days}  ${h.time}`)} />
-        <FooterCol title="Azienda" className="lg:col-span-2" items={[company.legalName, company.vat, ...f.legalLinks]} />
+        <FooterCol title="Azienda" className="lg:col-span-2" items={[company.legalName, company.vat, `Cod. SDI: ${company.sdi}`, ...f.legalLinks]} />
       </div>
       <div className={`${container} mt-16 flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-muted sm:flex-row sm:justify-between`}>
         <p>© 2027 {company.legalName}</p>
