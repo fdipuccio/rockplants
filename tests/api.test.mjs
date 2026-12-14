@@ -63,9 +63,84 @@ test('la traversata di percorso non espone file del progetto', async () => {
   assert.ok(!body.includes('rockplants-images') && !body.includes('database_id'), 'file di configurazione esposto')
 })
 
-test('i metodi di scrittura sono rifiutati (405)', async () => {
+test('i metodi di scrittura sul catalogo sono rifiutati (405)', async () => {
   for (const path of ['/api/products', '/api/categories']) {
     const res = await get(path, { method: 'POST', body: '{}' })
     assert.equal(res.status, 405, path)
   }
+})
+
+// ---------- Ordini e accesso titolare (Fase 3) ----------
+const post = (path, body, headers = {}) =>
+  get(path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) })
+const customer = { name: 'Mario Rossi', email: 'test-ordine@example.com', phone: '333 1234567', notes: 'Ritiro sabato' }
+
+test('POST /api/orders crea l’ordine e calcola il totale dal listino, ignorando i prezzi del browser', async () => {
+  const { products } = await (await get('/api/products')).json()
+  const p = products.find((x) => x.available)
+  const res = await post('/api/orders', { ...customer, email: `t${Date.now()}@example.com`, items: [{ productId: p.id, qty: 3, unitPriceCents: 1 }] })
+  assert.equal(res.status, 201)
+  const { order } = await res.json()
+  assert.match(order.id, /^RP-[A-Z0-9]{6}$/)
+  assert.equal(order.totalCents, p.priceCents * 3)
+})
+
+test('POST /api/orders rifiuta dati non validi e articoli inesistenti', async () => {
+  const bad = [
+    { ...customer, items: [] },
+    { ...customer, name: '', items: [{ productId: 1, qty: 1 }] },
+    { ...customer, email: 'non-una-email', items: [{ productId: 1, qty: 1 }] },
+    { ...customer, items: [{ productId: 1, qty: 0 }] },
+    { ...customer, items: [{ productId: 1, qty: 1.5 }] },
+    { ...customer, items: [{ productId: 1, qty: 1000 }] },
+  ]
+  for (const b of bad) assert.equal((await post('/api/orders', b)).status, 400, JSON.stringify(b))
+  const missing = await post('/api/orders', { ...customer, items: [{ productId: 999999, qty: 1 }] })
+  assert.equal(missing.status, 409)
+  const notJson = await get('/api/orders', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{}' })
+  assert.equal(notJson.status, 400)
+})
+
+test('POST /api/orders rifiuta un Origin estraneo e il campo esca non salva nulla', async () => {
+  const foreign = await post('/api/orders', { ...customer, items: [{ productId: 1, qty: 1 }] }, { Origin: 'https://evil.example' })
+  assert.equal(foreign.status, 403)
+  const bot = await post('/api/orders', { ...customer, website: 'http://spam', items: [{ productId: 1, qty: 1 }] })
+  assert.equal(bot.status, 201)
+  assert.equal((await bot.json()).order.id, 'RP-OK')
+})
+
+test('l’area admin richiede il login', async () => {
+  assert.equal((await get('/api/admin/orders')).status, 401)
+  assert.equal((await get('/api/auth/me')).status, 401)
+  assert.equal((await post('/api/auth/verify', { token: 'x'.repeat(43) })).status, 400)
+})
+
+test('magic link: indirizzo estraneo non riceve nulla, quello del titolare entra una volta sola', async () => {
+  const stranger = await (await post('/api/auth/request', { email: 'intruso@example.com' })).json()
+  assert.ok(!stranger.devLink, 'un indirizzo non abilitato non deve generare un link')
+
+  const owner = await (await post('/api/auth/request', { email: 'ordini@leradici-demo.it' })).json()
+  if (!owner.devLink) return // senza DEV_MAIL_ECHO il link arriva solo per email: non verificabile qui
+  const token = new URL(owner.devLink).searchParams.get('token')
+
+  const ok = await post('/api/auth/verify', { token })
+  assert.equal(ok.status, 200)
+  const cookie = ok.headers.get('set-cookie')
+  assert.match(cookie, /HttpOnly/)
+  assert.match(cookie, /SameSite=Lax/)
+  assert.equal((await post('/api/auth/verify', { token })).status, 400, 'il link è monouso')
+
+  const session = cookie.split(';')[0]
+  const list = await get('/api/admin/orders', { headers: { Cookie: session } })
+  assert.equal(list.status, 200)
+  const { orders } = await list.json()
+  assert.ok(orders.length >= 1 && orders[0].items.length >= 1)
+
+  const patch = await get(`/api/admin/orders/${orders[0].id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: session }, body: JSON.stringify({ status: 'confermato' }) })
+  assert.equal(patch.status, 200)
+  const badStatus = await get(`/api/admin/orders/${orders[0].id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: session }, body: JSON.stringify({ status: 'boh' }) })
+  assert.equal(badStatus.status, 400)
+
+  assert.equal((await post('/api/auth/logout', {}, { Cookie: session })).status, 200)
+  assert.equal((await get('/api/admin/orders', { headers: { Cookie: session } })).status, 401, 'dopo il logout la sessione non vale più')
 })

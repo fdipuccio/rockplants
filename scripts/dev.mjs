@@ -14,7 +14,7 @@ const run = (name, cmd) => {
   return child
 }
 
-const children = [run('api', 'npx wrangler dev --local --port 8787'), run('web', 'npx vite --port 5173 --strictPort')]
+const children = [run('api', 'npx wrangler dev --local --port 8787 --var DEV_MAIL_ECHO:1'), run('web', 'npx vite --port 5173 --strictPort')]
 let closing = false
 function shutdown(code) {
   if (closing) return

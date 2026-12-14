@@ -1,6 +1,8 @@
 import CatalogProvider from '../api/CatalogProvider.jsx'
 import ThemeScope from '../theme/ThemeScope.jsx'
 import { defaultTheme } from '../theme/index.js'
+import CartProvider from '../cart/CartProvider.jsx'
+import CartDrawer from '../components/cart/CartDrawer.jsx'
 import Header from '../components/modern/Header.jsx'
 import Hero from '../components/modern/Hero.jsx'
 import About from '../components/modern/About.jsx'
@@ -13,6 +15,7 @@ export default function HomePage() {
   return (
     <ThemeScope theme={defaultTheme}>
       <CatalogProvider>
+       <CartProvider>
         <Header />
         <main>
           <Hero />
@@ -22,6 +25,8 @@ export default function HomePage() {
           <HowToOrder />
         </main>
         <Footer />
+        <CartDrawer />
+       </CartProvider>
       </CatalogProvider>
     </ThemeScope>
   )

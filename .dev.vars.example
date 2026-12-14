@@ -1,0 +1,3 @@
+# Copia in .dev.vars (ignorato da git) per inviare email vere anche in locale. Senza, le email vengono stampate nel terminale.
+# RESEND_API_KEY=re_xxx
+# MAIL_FROM=Le Radici <ordini@tuodominio.it>

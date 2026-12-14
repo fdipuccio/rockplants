@@ -1,7 +1,7 @@
 # RockPlants — sito vivaio (base: tema Modern)
 
 Sito per un'azienda agricola/vivaio: catalogo fotografico, carrello e ordini via email (nessun pagamento online).
-**Stato attuale: Fase 2** — catalogo reale: la homepage Modern legge prodotti e categorie da un Worker Cloudflare (D1 + R2), in locale. Carrello, ordini, dashboard e deploy sono ancora da realizzare. Nessuna risorsa Cloudflare viene creata: tutto gira in locale con `wrangler dev`.
+**Stato attuale: Fase 3** — catalogo reale (Worker Cloudflare + D1 + R2), carrello nel browser, invio ordine con email di conferma al cliente e notifica al titolare, accesso del titolare con magic link e semplice elenco ordini (`/admin`). Dashboard completa e deploy sono ancora da realizzare. Nessuna risorsa Cloudflare viene creata: tutto gira in locale con `wrangler dev`.
 
 Stack: React 19 · Vite · Tailwind CSS 4 · React Router · Cloudflare Workers (Static Assets) + D1 + R2.
 
@@ -9,13 +9,29 @@ Stack: React 19 · Vite · Tailwind CSS 4 · React Router · Cloudflare Workers 
 
 ```bash
 npm install
-npm run db:setup:local   # crea il DB locale, applica le migrazioni, carica i dati dimostrativi e le foto
+npm run db:setup:local   # crea il DB locale, applica le migrazioni (0001 catalogo, 0002 ordini e login), carica i dati dimostrativi e le foto
 npm run dev              # sito su http://localhost:5173 (Vite) + API su http://localhost:8787 (Wrangler)
 ```
 
 Altri comandi: `npm start` (build + Worker che serve anche il sito, come in produzione), `npm run test:api` (con il Worker acceso), `npm run visual` (confronto grafico con la baseline), `npm run build`.
 
-## API (sola lettura, Fase 2)
+## Ordini ed email (Fase 3)
+
+- `POST /api/orders` — crea l'ordine. Il server ricalcola i prezzi dal listino e controlla disponibilità e quantità; limite di 5 ordini/ora per email; campo esca anti-bot; richiede `Content-Type: application/json` e Origin coerente.
+- Le email partono dopo la risposta e non bloccano l'ordine: lo stato di invio è salvato sull'ordine e visibile in `/admin`.
+- Invio tramite **Resend** (API HTTP). Servono il segreto `RESEND_API_KEY` e la variabile `MAIL_FROM`. In locale, senza chiave, le email vengono **stampate nel terminale di wrangler** (modalità `DEV_MAIL_ECHO`, attiva solo negli script `dev`). Per provare l'invio vero: copia `.dev.vars.example` in `.dev.vars`.
+- Titolare: `OWNER_EMAIL` (in `wrangler.jsonc`, ora un valore dimostrativo) riceve le notifiche ed è l'unico indirizzo abilitato al login.
+
+## Accesso del titolare (magic link)
+
+`/admin/login` → inserisci l'email → arriva un link valido 15 minuti e **monouso** (nel DB solo l'hash del token). L'apertura del link usa una POST, così gli antivirus della posta non lo "consumano". La sessione dura 7 giorni (cookie HttpOnly, SameSite=Lax). In sviluppo il link compare anche a schermo. Rotte `/api/admin/*` rispondono 401 senza sessione.
+
+## API
+
+- `GET /api/categories` · `GET /api/products` — catalogo (vedi sotto).
+- `POST /api/orders` · `POST /api/auth/{request,verify,logout}` · `GET /api/auth/me` · `GET /api/admin/orders` · `PATCH /api/admin/orders/:codice` — vedi sopra.
+
+## Catalogo (sola lettura)
 
 - `GET /api/categories` · `GET /api/products` — prezzi in centesimi interi, solo prodotti attivi.
 - `GET /img/<chiave>` — foto prodotto da R2 (cache immutabile, ETag).

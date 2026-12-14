@@ -35,4 +35,3 @@ export const navigation = [
   { label: 'Contatti', href: '#contatti' },
 ]
 
-export const cartDemoCount = 2

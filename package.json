@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:web": "vite --port 5173 --strictPort",
-    "dev:api": "wrangler dev --local --port 8787",
-    "start": "vite build && wrangler dev --local --port 8787",
+    "dev:api": "wrangler dev --local --port 8787 --var DEV_MAIL_ECHO:1",
+    "start": "vite build && wrangler dev --local --port 8787 --var DEV_MAIL_ECHO:1",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint",
