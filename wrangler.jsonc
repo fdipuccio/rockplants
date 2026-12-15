@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rockplants",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Sito statico (build di Vite) + API. Solo /api/* e /img/* eseguono codice del Worker:
+  // le richieste ai file statici sono gratuite e non consumano il limite giornaliero.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/img/*"]
+  },
+
+  // In locale basta un id segnaposto. Per il deploy reale: `wrangler d1 create rockplants`
+  // e sostituire database_id con l'id restituito (operazione da fare solo a Fase 6/7).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rockplants",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "rockplants-images"
+    }
+  ],
+
+  "vars": {
+    // Prefisso pubblico delle foto. In produzione potrà diventare il dominio R2 (es. https://img.dominio.it).
+    "IMAGE_BASE_URL": "/img",
+    // Email del titolare: riceve le notifiche d'ordine ed è l'UNICO indirizzo che può accedere con il magic link.
+    "OWNER_EMAIL": "ciro.brl79@gmail.com"
+    // Da impostare in produzione (Fase 6/7): SITE_URL (https://dominio.it) e MAIL_FROM (mittente verificato su Resend).
+    // RESEND_API_KEY è un SEGRETO: `wrangler secret put RESEND_API_KEY`, mai nel repository. In locale va in .dev.vars.
+  }
+}

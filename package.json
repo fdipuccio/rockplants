@@ -4,10 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --port 5173 --strictPort",
+    "dev:api": "wrangler dev --local --port 8787 --var DEV_MAIL_ECHO:1",
+    "start": "vite build && wrangler dev --local --port 8787 --var DEV_MAIL_ECHO:1",
     "build": "vite build",
-    "lint": "oxlint",
     "preview": "vite preview",
+    "lint": "oxlint",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:seed:local": "node scripts/seed.mjs",
+    "db:setup:local": "npm run db:migrate:local && npm run db:seed:local",
+    "test:api": "node --test tests/api.test.mjs",
     "visual": "node scripts/visual.mjs / home && python3 -I scripts/visual-diff.py",
     "visual:update": "node scripts/visual.mjs / home --update"
   },
@@ -25,6 +32,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "wrangler": "^4.173.1"
   }
 }

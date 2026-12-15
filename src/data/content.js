@@ -1,8 +1,8 @@
 // Testi della homepage, condivisi dalle 4 proposte (cambia solo la grafica).
 export const hero = {
-  eyebrow: 'Vivaio e azienda agricola dal 1962',
+  eyebrow: 'Specialisti del verde',
   title: 'Piante coltivate con pazienza, pronte per il tuo giardino',
-  text: 'Coltiviamo in Campania piante ornamentali, alberi da frutto e aromatiche. Scegli dal nostro catalogo, invia l’ordine e ti ricontattiamo noi.',
+  text: 'Selezioniamo piante ornamentali per dare vita ai tuoi spazi interni. Esplora il catalogo, scegli le tue piante e inviaci il tuo ordine.',
   cta: 'Scopri le nostre piante',
 }
 
