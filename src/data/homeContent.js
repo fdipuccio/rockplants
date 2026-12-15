@@ -3,12 +3,12 @@
 // diventeranno impostazioni modificabili dal titolare.
 export const homeContent = {
   hero: {
-    headingBefore: 'Coltivate',
+    headingBefore: 'Piante selezionate',
     headingAfter: 'con cura,',
     headingMuted: 'scelte per te.',
     imageAlt: 'Serra con piante in vaso',
-    banner: { eyebrow: 'In vivaio ora', title: 'Collezione di primavera', meta: '128 piante disponibili' },
-    pill: 'Ritiro in azienda o consegna in Campania',
+    banner: { eyebrow: 'Disponibili ora', title: 'Collezione di primavera', meta: '128 piante disponibili' },
+    pill: 'Ritiro in sede o consegna in Campania',
     extraStat: { value: '24 h', label: 'per confermare il tuo ordine' },
   },
   about: {
