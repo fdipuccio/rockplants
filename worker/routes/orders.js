@@ -93,5 +93,7 @@ export async function createOrder(request, env, ctx) {
   }
   ctx.waitUntil(notify().catch((err) => console.error('Notifica ordine fallita', publicId, err)))
 
-  return json({ order: { id: publicId, totalCents, items: items.map(({ productId, productName, unitPriceCents, qty }) => ({ productId, name: productName, unitPriceCents, qty })) } }, { status: 201 })
+  // Se la posta non è configurata il sito lo dichiara: il browser offre allora l'invio dell'ordine con l'app di posta del cliente (mailto).
+  const mail = { configured: Boolean(env.RESEND_API_KEY && env.MAIL_FROM), ownerEmail: ownerEmail(env) }
+  return json({ mail, order: { id: publicId, totalCents, items: items.map(({ productId, productName, unitPriceCents, qty }) => ({ productId, name: productName, unitPriceCents, qty })) } }, { status: 201 })
 }

@@ -70,3 +70,11 @@ Servono Playwright (`npm i -D playwright && npx playwright install chromium`) e 
 ## Immagini
 
 Foto dimostrative Unsplash (Unsplash License) e una CC0: elenco e licenze in [IMAGE_CREDITS.md](./IMAGE_CREDITS.md). Da sostituire con foto reali.
+
+## Attivare l'invio email degli ordini
+
+Senza configurazione l'ordine viene salvato (visibile in `/admin`) e il sito mostra al cliente il pulsante "Invia l'ordine via email" (mailto verso `OWNER_EMAIL`). Per l'invio automatico servono:
+
+1. Account Resend e dominio mittente verificato (record DNS SPF/DKIM).
+2. `wrangler secret put RESEND_API_KEY`
+3. In `wrangler.jsonc` → `vars`: `MAIL_FROM` (es. `Rock Plants <ordini@dominio.it>`), `SITE_URL`, `OWNER_EMAIL` reale.

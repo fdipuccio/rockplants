@@ -9,6 +9,13 @@ import { Check, CloseIcon } from '../icons.jsx'
 const empty = { name: '', email: '', phone: '', notes: '', website: '' }
 const field = 'mt-1 w-full rounded-input border border-line bg-bg px-3 py-2.5 text-[15px] outline-none focus:border-ink'
 
+/** Bozza email all'attività: fallback quando il server non ha la posta configurata. Il cliente la invia dalla propria app di posta. */
+function mailtoOrder(s) {
+  const lines = s.order.items.map((i) => `- ${i.qty} x ${i.name} (${formatPrice(i.unitPriceCents)} cad.)`)
+  const body = [`Ordine ${s.order.id}`, '', ...lines, '', `Totale: ${formatPrice(s.order.totalCents)}`, '', `Nome: ${s.name}`, `Email: ${s.email}`, s.phone ? `Telefono: ${s.phone}` : null, s.notes ? `Note: ${s.notes}` : null].filter((l) => l !== null).join('\n')
+  return `mailto:${s.mail.ownerEmail}?subject=${encodeURIComponent(`Ordine ${s.order.id}`)}&body=${encodeURIComponent(body)}`
+}
+
 /** Pannello del carrello: riepilogo, modulo dati cliente e conferma d'ordine. Nessun pagamento online. */
 export default function CartDrawer() {
   const theme = useTheme()
@@ -32,10 +39,10 @@ export default function CartDrawer() {
     e.preventDefault()
     setState({ status: 'sending' })
     try {
-      const { order } = await createOrder({ ...form, items: cart.lines.map((l) => ({ productId: l.product.id, qty: l.qty })) })
+      const { order, mail } = await createOrder({ ...form, items: cart.lines.map((l) => ({ productId: l.product.id, qty: l.qty })) })
       cart.clear()
       setForm(empty)
-      setState({ status: 'done', order, email: form.email })
+      setState({ status: 'done', order, mail, email: form.email, name: form.name, phone: form.phone, notes: form.notes })
     } catch (err) {
       setState({ status: 'error', message: err.status === 409 ? 'Qualche pianta non è più disponibile nella quantità scelta. Aggiorna il carrello e riprova.' : err.message })
     }
@@ -54,7 +61,13 @@ export default function CartDrawer() {
           <div className="flex flex-1 flex-col items-start gap-4 overflow-y-auto p-6">
             <span className="grid size-12 place-items-center rounded-full bg-accent/50 text-primary"><Check size={22} /></span>
             <p className="text-[17px] font-semibold">Grazie! Abbiamo ricevuto il tuo ordine.</p>
-            <p className="text-[15px] leading-relaxed text-ink-muted">Codice ordine <strong className="text-ink">{state.order.id}</strong> · totale {formatPrice(state.order.totalCents)}. Ti scriviamo una conferma a <strong className="text-ink">{state.email}</strong> e ti ricontattiamo per disponibilità, ritiro o consegna e pagamento. Non hai pagato nulla online.</p>
+            <p className="text-[15px] leading-relaxed text-ink-muted">Codice ordine <strong className="text-ink">{state.order.id}</strong> · totale {formatPrice(state.order.totalCents)}. {state.mail?.configured === false ? 'L’ordine è registrato.' : <>Ti scriviamo una conferma a <strong className="text-ink">{state.email}</strong>.</>} Ti ricontattiamo per disponibilità, ritiro o consegna e pagamento. Non hai pagato nulla online.</p>
+            {state.mail?.configured === false && (
+              <div className="rounded-input border border-line bg-surface p-4 text-[14px] leading-relaxed text-ink-muted">
+                L’invio automatico delle email non è ancora attivo. Per essere sicuro che riceviamo subito l’ordine, invialo anche dalla tua posta:
+                <a href={mailtoOrder(state)} className="btn btn-primary mt-3 w-full justify-center">Invia l’ordine via email</a>
+              </div>
+            )}
             <button type="button" onClick={close} className="btn btn-primary mt-2">Torna al catalogo</button>
           </div>
         ) : cart.lines.length === 0 ? (
