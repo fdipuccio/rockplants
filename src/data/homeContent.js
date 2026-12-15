@@ -1,8 +1,6 @@
 // Testi della homepage Modern che non appartengono a prodotti/azienda.
 // Oggi sono valori fissi (alcuni segnaposto: "128 piante", "24 h"): in futuro
 // diventeranno impostazioni modificabili dal titolare.
-export const featuredProductIds = ['monstera', 'sansevieria', 'ficus', 'lavanda', 'menta', 'bonsai', 'arancio', 'bosso']
-
 export const homeContent = {
   hero: {
     headingBefore: 'Coltivate',

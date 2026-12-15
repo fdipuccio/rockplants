@@ -1,16 +1,16 @@
-// Dati aziendali DIMOSTRATIVI — da sostituire con quelli reali.
+// Dati aziendali (ragione sociale, sede, contatti da biglietto da visita). Descrizione, orari e social sono ancora dimostrativi.
 export const company = {
   name: 'Le Radici',
-  legalName: 'Azienda Agricola Le Radici',
+  legalName: 'Rock Plants srls',
   descriptor: 'Azienda Agricola',
   founded: 1962,
   region: 'Campania',
-  address: 'Contrada delle Serre 24',
-  city: '80040 Località Campi (NA)',
-  phone: '+39 081 000 0000',
-  whatsapp: '+39 333 000 0000',
-  email: 'ordini@leradici-demo.it',
-  vat: 'P.IVA 01234567890',
+  address: 'Via Farina 57',
+  city: '80056 Ercolano (NA)',
+  email: 'ciro.brl79@gmail.com',
+  pec: 'rockplants@pec.it',
+  sdi: 'KRRH6B9',
+  vat: 'P.IVA 11150071212',
   hours: [
     { days: 'Lun – Ven', time: '8:00 – 13:00 · 15:00 – 19:00' },
     { days: 'Sabato', time: '8:00 – 13:00' },
@@ -35,4 +35,3 @@ export const navigation = [
   { label: 'Contatti', href: '#contatti' },
 ]
 
-export const cartDemoCount = 2

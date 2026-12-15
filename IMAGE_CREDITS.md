@@ -1,6 +1,6 @@
 # Crediti e licenze delle immagini
 
-Tutte le immagini sono dimostrative e usate solo per i mockup.
+Tutte le immagini sono dimostrative. Le foto dei prodotti `p-*.jpg` si trovano in `seed/images/` (caricate nel bucket R2 locale dallo script di seed); le altre in `public/images/`.
 
 | File | Soggetto | Fonte | Licenza |
 |---|---|---|---|
