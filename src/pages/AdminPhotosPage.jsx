@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { getJson, sendJson } from '../api/client.js'
 import ThemeScope from '../theme/ThemeScope.jsx'
 import { defaultTheme } from '../theme/index.js'
+import { formatPrice } from '../lib/format.js'
 import Logo from '../components/modern/Logo.jsx'
 
 const MAX_SIDE = 1600
@@ -43,6 +44,20 @@ export default function AdminPhotosPage() {
   }, [])
   useEffect(() => { load() }, [load])
 
+  const [editing, setEditing] = useState(null) // { id, name, latinName, description, price, sizeLabel, available }
+  const [saveError, setSaveError] = useState(null)
+  const startEdit = (p) => { setSaveError(null); setEditing({ id: p.id, name: p.name, latinName: p.latinName ?? '', description: p.description ?? '', price: (p.priceCents / 100).toFixed(2).replace('.', ','), sizeLabel: p.sizeLabel ?? '', available: p.available }) }
+  async function save(e) {
+    e.preventDefault()
+    const cents = Math.round(Number(editing.price.replace(',', '.')) * 100)
+    if (!Number.isFinite(cents) || cents < 0 || editing.price.trim() === '') return setSaveError('Prezzo non valido (esempio: 12,50)')
+    const body = { name: editing.name, latinName: editing.latinName, description: editing.description, sizeLabel: editing.sizeLabel, priceCents: cents, available: editing.available }
+    try {
+      await sendJson(`/api/admin/products/${editing.id}`, body, { method: 'PATCH' })
+      setState((s) => ({ ...s, products: s.products.map((p) => (p.id === editing.id ? { ...p, ...body, name: body.name.trim(), latinName: body.latinName.trim(), sizeLabel: body.sizeLabel.trim(), description: body.description.trim() } : p)) }))
+      setEditing(null)
+    } catch (err) { setSaveError(err.message) }
+  }
   const setImage = (id, image) => setState((s) => ({ ...s, products: s.products.map((p) => (p.id === id ? { ...p, image } : p)) }))
   async function run(id, fn) {
     setBusy((b) => ({ ...b, [id]: true }))
@@ -70,8 +85,8 @@ export default function AdminPhotosPage() {
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em]">Foto delle piante</h1>
-        <p className="mt-2 text-[15px] text-ink-muted">Scegli una foto (anche scattata col telefono): viene ridimensionata e pubblicata sul sito subito. Caricandone una nuova sostituisci quella attuale.</p>
+        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em]">Piante e foto</h1>
+        <p className="mt-2 text-[15px] text-ink-muted">Per ogni pianta puoi cambiare la foto (anche scattata col telefono) oppure nome, prezzo, formato, descrizione e disponibilità. Le modifiche compaiono sul sito entro circa mezzo minuto.</p>
         {state.status === 'loading' && <p className="mt-4 text-ink-muted">Caricamento…</p>}
         {state.status === 'error' && <p role="alert" className="mt-4">Impossibile caricare i prodotti. <button className="underline" onClick={load}>Riprova</button></p>}
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -83,11 +98,13 @@ export default function AdminPhotosPage() {
               <div className="min-w-0 flex-1">
                 <p className="font-display text-[17px] font-bold leading-tight">{p.name}</p>
                 <p className="text-[13px] text-ink-muted">{p.category}{p.sizeLabel ? ` · ${p.sizeLabel}` : ''}{!p.active && ' · non in vendita'}</p>
+                <p className="text-[14px] font-semibold tabular-nums">{formatPrice(p.priceCents)}{!p.available && <span className="ml-2 text-[12px] font-normal text-ink-muted">non disponibile</span>}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-3 text-[14px]">
                   <label className={`cursor-pointer underline ${busy[p.id] ? 'pointer-events-none opacity-50' : ''}`}>
                     {busy[p.id] ? 'Attendi…' : p.image ? 'Sostituisci foto' : 'Carica foto'}
                     <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy[p.id]} onChange={(e) => { onFile(p.id, e.target.files[0]); e.target.value = '' }} />
                   </label>
+                  <button type="button" onClick={() => startEdit(p)} className="underline">Modifica dati</button>
                   {p.image && <button type="button" disabled={busy[p.id]} onClick={() => onRemove(p)} className="underline disabled:opacity-50">Elimina</button>}
                 </div>
                 {errors[p.id] && <p role="alert" className="mt-1 text-[13px] text-red-700">{errors[p.id]}</p>}
@@ -95,6 +112,30 @@ export default function AdminPhotosPage() {
             </li>
           ))}
         </ul>
+        {editing && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Modifica pianta">
+            <form onSubmit={save} className="max-h-full w-full max-w-lg overflow-auto rounded-card bg-bg p-6">
+              <h2 className="font-display text-[22px] font-bold">Modifica pianta</h2>
+              {[['name', 'Nome', true], ['latinName', 'Nome scientifico'], ['sizeLabel', 'Formato (es. Vaso Ø 14 cm)']].map(([k, label, req]) => (
+                <label key={k} className="mt-3 block text-[13px] font-medium">{label}
+                  <input required={req} maxLength={120} value={editing[k]} onChange={(e) => setEditing({ ...editing, [k]: e.target.value })} className="mt-1 w-full rounded-input border border-line bg-bg px-3 py-2 text-[15px]" />
+                </label>
+              ))}
+              <label className="mt-3 block text-[13px] font-medium">Prezzo (€)
+                <input required inputMode="decimal" value={editing.price} onChange={(e) => setEditing({ ...editing, price: e.target.value })} className="mt-1 w-32 rounded-input border border-line bg-bg px-3 py-2 text-[15px]" />
+              </label>
+              <label className="mt-3 block text-[13px] font-medium">Descrizione
+                <textarea rows={3} maxLength={1000} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} className="mt-1 w-full rounded-input border border-line bg-bg px-3 py-2 text-[15px]" />
+              </label>
+              <label className="mt-3 flex items-center gap-2 text-[14px]"><input type="checkbox" checked={editing.available} onChange={(e) => setEditing({ ...editing, available: e.target.checked })} /> Disponibile per l’ordine</label>
+              {saveError && <p role="alert" className="mt-3 text-[13px] text-red-700">{saveError}</p>}
+              <div className="mt-5 flex justify-end gap-4 text-[14px]">
+                <button type="button" onClick={() => setEditing(null)} className="underline">Annulla</button>
+                <button type="submit" className="rounded-input bg-ink px-4 py-2 font-semibold text-bg">Salva</button>
+              </div>
+            </form>
+          </div>
+        )}
       </main>
     </ThemeScope>
   )

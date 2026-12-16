@@ -1,4 +1,4 @@
-import { json, errorResponse, sameOrigin } from '../lib/http.js'
+import { json, errorResponse, readJson, sameOrigin } from '../lib/http.js'
 import { sha256Hex } from '../lib/crypto.js'
 
 const MAX_BYTES = 5 * 1024 * 1024
@@ -17,13 +17,14 @@ const publicUrl = (env, key) => (key ? `${(env.IMAGE_BASE_URL || '/img').replace
 /** Tutti i prodotti (anche non attivi) con la foto attuale. */
 export async function listProductPhotos(env) {
   const { results } = await env.DB.prepare(
-    `SELECT p.id, p.name, p.size_label, p.image_key, p.active, c.name AS category
+    `SELECT p.id, p.name, p.latin_name, p.description, p.price_cents, p.size_label, p.available, p.image_key, p.active, c.name AS category
        FROM products p JOIN categories c ON c.id = p.category_id
       ORDER BY c.sort_order, p.sort_order, p.id`,
   ).all()
   return json({
     products: results.map((p) => ({
-      id: p.id, name: p.name, sizeLabel: p.size_label, category: p.category, active: p.active === 1, image: publicUrl(env, p.image_key),
+      id: p.id, name: p.name, latinName: p.latin_name, description: p.description, priceCents: p.price_cents, sizeLabel: p.size_label, available: p.available === 1,
+      category: p.category, active: p.active === 1, image: publicUrl(env, p.image_key),
     })),
   })
 }
@@ -64,4 +65,26 @@ async function removeOld(env, oldKey, newKey) {
   if (!oldKey || oldKey === newKey) return
   const used = await env.DB.prepare(`SELECT 1 FROM products WHERE image_key = ? LIMIT 1`).bind(oldKey).first()
   if (!used) await env.IMAGES.delete(oldKey)
+}
+
+const text = (v, max) => (typeof v === 'string' && v.trim().length <= max ? v.trim() : null)
+
+/** Modifica nome, prezzo (in centesimi), nome latino, descrizione, formato e disponibilità. */
+export async function updateProduct(request, env, id) {
+  if (!sameOrigin(request, env)) return errorResponse(403, 'forbidden', 'Origine non consentita')
+  const b = await readJson(request)
+  if (!b) return errorResponse(400, 'invalid', 'Richiesta non valida')
+  const name = text(b.name, 120)
+  const latin = b.latinName ? text(b.latinName, 120) : ''
+  const size = b.sizeLabel ? text(b.sizeLabel, 80) : ''
+  const description = b.description ? text(b.description, 1000) : ''
+  if (!name) return errorResponse(400, 'invalid_name', 'Il nome è obbligatorio (max 120 caratteri)')
+  if (latin === null || size === null || description === null) return errorResponse(400, 'invalid_text', 'Testo troppo lungo')
+  if (!Number.isInteger(b.priceCents) || b.priceCents < 0 || b.priceCents > 1000000) return errorResponse(400, 'invalid_price', 'Prezzo non valido')
+  if (typeof b.available !== 'boolean') return errorResponse(400, 'invalid', 'Richiesta non valida')
+  const res = await env.DB.prepare(
+    `UPDATE products SET name = ?, latin_name = ?, description = ?, price_cents = ?, size_label = ?, available = ?, updated_at = datetime('now') WHERE id = ?`,
+  ).bind(name, latin || null, description, b.priceCents, size || null, b.available ? 1 : 0, id).run()
+  if (!res.meta.changes) return errorResponse(404, 'not_found', 'Prodotto non trovato')
+  return json({ ok: true })
 }
