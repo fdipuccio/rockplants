@@ -26,6 +26,10 @@ Altri comandi: `npm start` (build + Worker che serve anche il sito, come in prod
 
 `/admin/login` → inserisci l'email → arriva un link valido 15 minuti e **monouso** (nel DB solo l'hash del token). L'apertura del link usa una POST, così gli antivirus della posta non lo "consumano". La sessione dura 7 giorni (cookie HttpOnly, SameSite=Lax). In sviluppo il link compare anche a schermo. Rotte `/api/admin/*` rispondono 401 senza sessione.
 
+## Foto delle piante (`/admin/foto`)
+
+Dopo il login il titolare apre **Foto piante** (link in alto in `/admin`): per ogni pianta può caricare, sostituire o eliminare la foto. Dal telefono può scattarla al momento. Il browser la ridimensiona (max 1600 px, JPEG) prima dell'invio; il server accetta solo JPG/PNG/WebP fino a 5 MB, controlla il formato reale, salva in R2 con chiave nuova (`products/<id>-…`) e cancella il file precedente. Rotte: `GET /api/admin/products`, `PUT|DELETE /api/admin/products/:id/image` (solo con sessione).
+
 ## API
 
 - `GET /api/categories` · `GET /api/products` — catalogo (vedi sotto).

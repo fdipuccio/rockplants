@@ -1,5 +1,6 @@
 import { json, errorResponse, readJson, sameOrigin } from '../lib/http.js'
 import { currentOwner } from './auth.js'
+import { listProductPhotos, putProductPhoto, deleteProductPhoto } from './photos.js'
 
 const STATUSES = ['nuovo', 'confermato', 'pronto', 'consegnato', 'annullato']
 
@@ -8,6 +9,11 @@ export async function adminRoute(request, env, pathname) {
   if (!(await currentOwner(request, env))) return errorResponse(401, 'unauthorized', 'Accesso richiesto')
 
   if (pathname === '/api/admin/orders' && request.method === 'GET') return listOrders(env)
+
+  if (pathname === '/api/admin/products' && request.method === 'GET') return listProductPhotos(env)
+  const ph = pathname.match(/^\/api\/admin\/products\/(\d+)\/image$/)
+  if (ph && request.method === 'PUT') return putProductPhoto(request, env, Number(ph[1]))
+  if (ph && request.method === 'DELETE') return deleteProductPhoto(request, env, Number(ph[1]))
 
   const m = pathname.match(/^\/api\/admin\/orders\/(RP-[A-Z0-9]{6})$/)
   if (m && request.method === 'PATCH') return updateStatus(request, env, m[1])

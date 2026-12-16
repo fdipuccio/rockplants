@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { getJson, sendJson } from '../api/client.js'
 import { formatPrice } from '../lib/format.js'
 import ThemeScope from '../theme/ThemeScope.jsx'
@@ -34,7 +34,7 @@ export default function AdminOrdersPage() {
   return (
     <ThemeScope theme={defaultTheme}>
       <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4"><Logo /><button type="button" onClick={logout} className="text-[14px] underline">Esci</button></div>
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4"><Logo /><nav className="flex gap-5 text-[14px]"><Link to="/admin/foto" className="underline">Foto piante</Link><button type="button" onClick={logout} className="underline">Esci</button></nav></div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="font-display text-[32px] font-bold tracking-[-0.03em]">Ordini</h1>
