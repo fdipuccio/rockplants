@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "rockplants",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "5a198963-2932-4d8b-9d70-623b0feb57b3",
       "migrations_dir": "migrations"
     }
   ],
