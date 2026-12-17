@@ -143,6 +143,33 @@ test('magic link: indirizzo estraneo non riceve nulla, quello del titolare entra
   const badStatus = await get(`/api/admin/orders/${orders[0].id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: session }, body: JSON.stringify({ status: 'boh' }) })
   assert.equal(badStatus.status, 400)
 
+  // Foto prodotti: senza sessione 401; con sessione elenco, carica, rifiuta non-immagini, elimina.
+  assert.equal((await get('/api/admin/products')).status, 401)
+  assert.equal((await get('/api/admin/products/1/image', { method: 'PUT', body: 'x' })).status, 401)
+  const prods = await (await get('/api/admin/products', { headers: { Cookie: session } })).json()
+  assert.ok(prods.products.length >= 1)
+  const pid = prods.products[0].id
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
+  const put = await get(`/api/admin/products/${pid}/image`, { method: 'PUT', headers: { 'Content-Type': 'image/png', Cookie: session }, body: png })
+  assert.equal(put.status, 200)
+  const { image } = await put.json()
+  assert.equal((await get(image)).status, 200, 'la nuova foto è servita')
+  const edit = { name: 'Pianta test', latinName: '', description: 'Prova', sizeLabel: 'Vaso 10', priceCents: 1250, available: true }
+  const patchP = (b) => get(`/api/admin/products/${pid}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Cookie: session }, body: JSON.stringify(b) })
+  assert.equal((await get(`/api/admin/products/${pid}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 401)
+  assert.equal((await patchP({ ...edit, priceCents: -1 })).status, 400)
+  assert.equal((await patchP({ ...edit, name: '  ' })).status, 400)
+  assert.equal((await patchP(edit)).status, 200)
+  const after = (await (await get('/api/admin/products', { headers: { Cookie: session } })).json()).products.find((x) => x.id === pid)
+  assert.equal(after.name, 'Pianta test')
+  assert.equal(after.priceCents, 1250)
+  const bad = await get(`/api/admin/products/${pid}/image`, { method: 'PUT', headers: { 'Content-Type': 'image/png', Cookie: session }, body: 'non sono un\'immagine' })
+  assert.equal(bad.status, 415)
+  const foreign = await get(`/api/admin/products/${pid}/image`, { method: 'PUT', headers: { 'Content-Type': 'image/png', Cookie: session, Origin: 'https://evil.example' }, body: png })
+  assert.equal(foreign.status, 403)
+  assert.equal((await get(`/api/admin/products/${pid}/image`, { method: 'DELETE', headers: { Cookie: session } })).status, 200)
+  assert.equal((await get(image)).status, 404, 'la foto eliminata non è più servita')
+
   assert.equal((await post('/api/auth/logout', {}, { Cookie: session })).status, 200)
   assert.equal((await get('/api/admin/orders', { headers: { Cookie: session } })).status, 401, 'dopo il logout la sessione non vale più')
 })
