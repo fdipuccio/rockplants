@@ -36,7 +36,7 @@ export default function Footer() {
         <FooterCol title="Azienda" className="lg:col-span-2" items={[company.legalName, company.vat, `Cod. SDI: ${company.sdi}`, ...f.legalLinks]} />
       </div>
       <div className={`${container} mt-16 flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-muted sm:flex-row sm:justify-between`}>
-        <p>© 2027 {company.legalName}</p>
+        <p>© 2027 {company.legalName} · <a href="/admin" className="underline underline-offset-2 hover:text-ink">Area titolare</a></p>
         <p>{f.demoNote}</p>
       </div>
       <p aria-hidden className="select-none whitespace-nowrap text-center font-display text-[19vw] font-extrabold leading-[0.74] tracking-[-0.07em] text-primary lg:text-[17vw]">{f.wordmark}</p>

@@ -21,7 +21,9 @@ export async function listProductPhotos(env) {
        FROM products p JOIN categories c ON c.id = p.category_id
       ORDER BY c.sort_order, p.sort_order, p.id`,
   ).all()
+  const { results: cats } = await env.DB.prepare(`SELECT id, name FROM categories WHERE active = 1 ORDER BY sort_order, id`).all()
   return json({
+    categories: cats,
     products: results.map((p) => ({
       id: p.id, name: p.name, latinName: p.latin_name, description: p.description, priceCents: p.price_cents, sizeLabel: p.size_label, available: p.available === 1,
       category: p.category, active: p.active === 1, image: publicUrl(env, p.image_key),
@@ -87,4 +89,30 @@ export async function updateProduct(request, env, id) {
   ).bind(name, latin || null, description, b.priceCents, size || null, b.available ? 1 : 0, id).run()
   if (!res.meta.changes) return errorResponse(404, 'not_found', 'Prodotto non trovato')
   return json({ ok: true })
+}
+
+const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'pianta'
+
+/** Aggiunge una nuova pianta (la foto si carica poi dalla stessa pagina). */
+export async function createProduct(request, env) {
+  if (!sameOrigin(request, env)) return errorResponse(403, 'forbidden', 'Origine non consentita')
+  const b = await readJson(request)
+  if (!b) return errorResponse(400, 'invalid', 'Richiesta non valida')
+  const name = text(b.name, 120)
+  const latin = b.latinName ? text(b.latinName, 120) : ''
+  const size = b.sizeLabel ? text(b.sizeLabel, 80) : ''
+  const description = b.description ? text(b.description, 1000) : ''
+  if (!name) return errorResponse(400, 'invalid_name', 'Il nome è obbligatorio (max 120 caratteri)')
+  if (latin === null || size === null || description === null) return errorResponse(400, 'invalid_text', 'Testo troppo lungo')
+  if (!Number.isInteger(b.priceCents) || b.priceCents < 0 || b.priceCents > 1000000) return errorResponse(400, 'invalid_price', 'Prezzo non valido')
+  if (!Number.isInteger(b.categoryId)) return errorResponse(400, 'invalid_category', 'Scegli una categoria')
+  const cat = await env.DB.prepare(`SELECT id FROM categories WHERE id = ? AND active = 1`).bind(b.categoryId).first()
+  if (!cat) return errorResponse(400, 'invalid_category', 'Categoria non valida')
+  const slug = `${slugify(name)}-${Date.now().toString(36)}`
+  const last = await env.DB.prepare(`SELECT COALESCE(MAX(sort_order), 0) AS m FROM products`).first()
+  const res = await env.DB.prepare(
+    `INSERT INTO products (slug, name, latin_name, description, category_id, price_cents, size_label, available, sort_order, active)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, 1)`,
+  ).bind(slug, name, latin || null, description, b.categoryId, b.priceCents, size || null, (last?.m ?? 0) + 10).run()
+  return json({ ok: true, id: res.meta.last_row_id }, { status: 201 })
 }
