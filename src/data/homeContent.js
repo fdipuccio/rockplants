@@ -12,8 +12,8 @@ export const homeContent = {
     extraStat: { value: '24 h', label: 'per confermare il tuo ordine' },
   },
   about: {
-    headingMain: 'Da tre generazioni coltiviamo piante in Campania,',
-    headingMuted: 'seguendo ognuna dal seme fino al giorno in cui arriva da te.',
+    headingMain: 'Un negozio di piante in Campania,',
+    headingMuted: 'per scegliere insieme la pianta giusta per i tuoi spazi.',
     imageAlt: 'Mani che sostengono una piantina',
   },
   footer: {
