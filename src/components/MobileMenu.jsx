@@ -5,7 +5,7 @@ import { CloseIcon } from './icons.jsx'
 export default function MobileMenu({ open, onClose, className = '', linkClassName = '', children }) {
   if (!open) return null
   return (
-    <div className={`fixed inset-0 z-[90] flex flex-col p-6 lg:hidden ${className}`}>
+    <div className={`fixed inset-0 z-[90] flex h-dvh flex-col overflow-y-auto p-6 lg:hidden ${className}`}>
       <button type="button" onClick={onClose} aria-label="Chiudi menu" className="ml-auto grid size-11 place-items-center">
         <CloseIcon size={26} />
       </button>

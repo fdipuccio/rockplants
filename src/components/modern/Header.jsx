@@ -10,6 +10,7 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const cart = useCart()
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className={`${container} flex h-16 items-center justify-between lg:h-[72px]`}>
         <Logo />
@@ -30,7 +31,9 @@ export default function Header() {
           <button className="grid size-10 place-items-center rounded-full bg-surface lg:hidden" onClick={() => setOpen(true)} aria-label="Apri menu"><MenuIcon size={20} /></button>
         </div>
       </div>
-      <MobileMenu open={open} onClose={() => setOpen(false)} className="bg-bg text-ink" linkClassName="font-display text-[40px] font-bold tracking-tight leading-none" />
     </header>
+    {/* Fuori dall'header: il backdrop-blur dell'header farebbe da contenitore al menu fixed, riducendolo all'altezza della barra. */}
+    <MobileMenu open={open} onClose={() => setOpen(false)} className="bg-bg text-ink" linkClassName="font-display text-[40px] font-bold tracking-tight leading-none" />
+    </>
   )
 }
