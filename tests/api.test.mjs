@@ -170,6 +170,19 @@ test('magic link: indirizzo estraneo non riceve nulla, quello del titolare entra
   assert.equal((await get(`/api/admin/products/${pid}/image`, { method: 'DELETE', headers: { Cookie: session } })).status, 200)
   assert.equal((await get(image)).status, 404, 'la foto eliminata non è più servita')
 
+  // Nuova pianta: serve la sessione, categoria valida, prezzo valido.
+  const newP = (b, h = {}) => get('/api/admin/products', { method: 'POST', headers: { 'Content-Type': 'application/json', ...h }, body: JSON.stringify(b) })
+  const cid = prods.categories[0].id
+  const fresh = { name: 'Pianta nuova', latinName: '', description: '', sizeLabel: 'Vaso 12', priceCents: 990, categoryId: cid }
+  assert.equal((await newP(fresh)).status, 401)
+  assert.equal((await newP({ ...fresh, name: ' ' }, { Cookie: session })).status, 400)
+  assert.equal((await newP({ ...fresh, priceCents: -5 }, { Cookie: session })).status, 400)
+  assert.equal((await newP({ ...fresh, categoryId: 999999 }, { Cookie: session })).status, 400)
+  const made = await newP(fresh, { Cookie: session })
+  assert.equal(made.status, 201)
+  const list2 = (await (await get('/api/admin/products', { headers: { Cookie: session } })).json()).products
+  assert.ok(list2.some((x) => x.name === 'Pianta nuova' && x.priceCents === 990), 'la nuova pianta compare nell\'elenco')
+
   assert.equal((await post('/api/auth/logout', {}, { Cookie: session })).status, 200)
   assert.equal((await get('/api/admin/orders', { headers: { Cookie: session } })).status, 401, 'dopo il logout la sessione non vale più')
 })
