@@ -1,6 +1,6 @@
 // Dati aziendali (ragione sociale, sede, contatti da biglietto da visita). Descrizione, orari e social sono ancora dimostrativi.
 export const company = {
-  name: 'Le Radici',
+  name: 'Rock Plants',
   legalName: 'Rock Plants srls',
   descriptor: 'Azienda Agricola',
   founded: 1962,
@@ -17,8 +17,8 @@ export const company = {
     { days: 'Domenica', time: 'Chiuso' },
   ],
   social: [
-    { id: 'instagram', label: 'Instagram', handle: '@leradici.vivaio', href: '#' },
-    { id: 'facebook', label: 'Facebook', handle: 'Le Radici Azienda Agricola', href: '#' },
+    { id: 'instagram', label: 'Instagram', handle: '@rockplants', href: '#' },
+    { id: 'facebook', label: 'Facebook', handle: 'Rock Plants', href: '#' },
     { id: 'whatsapp', label: 'WhatsApp', handle: '+39 333 000 0000', href: '#' },
   ],
   stats: [

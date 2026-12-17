@@ -39,7 +39,7 @@ export default function Footer() {
         <p>© 2027 {company.legalName}</p>
         <p>{f.demoNote}</p>
       </div>
-      <p aria-hidden className="select-none whitespace-nowrap text-center font-display text-[25vw] font-extrabold leading-[0.74] tracking-[-0.07em] text-primary lg:text-[21vw]">{f.wordmark}</p>
+      <p aria-hidden className="select-none whitespace-nowrap text-center font-display text-[19vw] font-extrabold leading-[0.74] tracking-[-0.07em] text-primary lg:text-[17vw]">{f.wordmark}</p>
     </footer>
   )
 }

@@ -10,7 +10,7 @@ export const about = {
   eyebrow: 'Chi siamo',
   title: 'Tre generazioni con le mani nella terra',
   text: [
-    'Le Radici nasce nel 1962 da un piccolo campo di agrumi. Oggi coltiviamo oltre 350 varietà tra serre e pieno campo, seguendo ogni pianta dal seme alla vendita.',
+    'Rock Plants nasce nel 1962 da un piccolo campo di agrumi. Oggi coltiviamo oltre 350 varietà tra serre e pieno campo, seguendo ogni pianta dal seme alla vendita.',
     'Niente grandi magazzini: solo piante cresciute qui, con il ritmo delle stagioni, irrigazione attenta e tanta esperienza tramandata in famiglia.',
   ],
   values: [
