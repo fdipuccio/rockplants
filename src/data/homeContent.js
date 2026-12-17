@@ -18,8 +18,7 @@ export const homeContent = {
   },
   footer: {
     blurb: 'Vivaio e azienda agricola a conduzione familiare. Vendita diretta dal produttore.',
-    demoNote: 'Contenuti e prezzi dimostrativi',
     wordmark: 'rock plants',
-    legalLinks: ['Privacy', 'Cookie'],
+    legalLinks: [{ label: 'Privacy', to: '/privacy' }, { label: 'Cookie', to: '/cookie' }],
   },
 }
