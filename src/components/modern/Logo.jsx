@@ -7,7 +7,7 @@ export default function Logo() {
         <Sprout size={18} stroke={1.9} />
       </span>
       <span className="font-display text-[19px] font-bold tracking-[-0.03em]">
-        le radici<span className="text-ink-muted font-medium">.</span>
+        rock plants<span className="text-ink-muted font-medium">.</span>
       </span>
     </a>
   )
