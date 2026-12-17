@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { company } from '../../data/company.js'
 import { homeContent } from '../../data/homeContent.js'
 import { socialIcon } from '../icons.jsx'
@@ -11,7 +12,9 @@ function FooterCol({ title, items, className = '' }) {
     <div className={className}>
       <h4 className="text-[13px] font-semibold">{title}</h4>
       <ul className="mt-4 space-y-2.5 text-[14.5px] text-ink-muted">
-        {items.map((it) => <li key={it} className="whitespace-pre-wrap">{it}</li>)}
+        {items.map((it) => (typeof it === 'string'
+          ? <li key={it} className="whitespace-pre-wrap">{it}</li>
+          : <li key={it.label}><Link to={it.to} className="hover:text-ink">{it.label}</Link></li>))}
       </ul>
     </div>
   )
@@ -37,7 +40,6 @@ export default function Footer() {
       </div>
       <div className={`${container} mt-16 flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-muted sm:flex-row sm:justify-between`}>
         <p>© 2027 {company.legalName} · <a href="/admin" className="underline underline-offset-2 hover:text-ink">Area titolare</a></p>
-        <p>{f.demoNote}</p>
       </div>
       <p aria-hidden className="select-none whitespace-nowrap text-center font-display text-[19vw] font-extrabold leading-[0.74] tracking-[-0.07em] text-primary lg:text-[17vw]">{f.wordmark}</p>
     </footer>

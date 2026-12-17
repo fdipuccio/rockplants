@@ -12,14 +12,13 @@ export const homeContent = {
     extraStat: { value: '24 h', label: 'per confermare il tuo ordine' },
   },
   about: {
-    headingMain: 'Da tre generazioni coltiviamo piante in Campania,',
-    headingMuted: 'seguendo ognuna dal seme fino al giorno in cui arriva da te.',
+    headingMain: 'Un negozio di piante in Campania,',
+    headingMuted: 'per scegliere insieme la pianta giusta per i tuoi spazi.',
     imageAlt: 'Mani che sostengono una piantina',
   },
   footer: {
     blurb: 'Vivaio e azienda agricola a conduzione familiare. Vendita diretta dal produttore.',
-    demoNote: 'Contenuti e prezzi dimostrativi',
     wordmark: 'rock plants',
-    legalLinks: ['Privacy', 'Cookie'],
+    legalLinks: [{ label: 'Privacy', to: '/privacy' }, { label: 'Cookie', to: '/cookie' }],
   },
 }

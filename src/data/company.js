@@ -31,8 +31,7 @@ export const company = {
 export const navigation = [
   { label: 'Home', href: '#', active: true },
   { label: 'Catalogo', href: '#catalogo' },
-  // Nascosto insieme alla sezione Chi siamo; decommentare per ripristinare.
-  // { label: 'Chi siamo', href: '#chi-siamo' },
+  { label: 'Chi siamo', href: '#chi-siamo' },
   { label: 'Contatti', href: '#contatti' },
 ]
 

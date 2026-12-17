@@ -8,17 +8,16 @@ export const hero = {
 
 export const about = {
   eyebrow: 'Chi siamo',
-  title: 'Tre generazioni con le mani nella terra',
+  title: 'Piante scelte con cura, da una squadra che ti consiglia',
   text: [
-    'Rock Plants nasce nel 1962 da un piccolo campo di agrumi. Oggi coltiviamo oltre 350 varietà tra serre e pieno campo, seguendo ogni pianta dal seme alla vendita.',
-    'Niente grandi magazzini: solo piante cresciute qui, con il ritmo delle stagioni, irrigazione attenta e tanta esperienza tramandata in famiglia.',
+    'Rock Plants è un negozio di piante a Ercolano, in provincia di Napoli. Selezioniamo piante ornamentali e da giardino per dare vita ai tuoi spazi, a casa e all’aperto.',
+    'Puoi scegliere dal catalogo, inviarci l’ordine e passare a ritirarlo in sede oppure farti consegnare in Campania. Ti ricontattiamo noi per confermare ogni dettaglio.',
   ],
   values: [
-    { title: 'Coltivate da noi', text: 'Ogni pianta nasce e cresce nelle nostre serre.' },
-    { title: 'Scelte a mano', text: 'Controlliamo una per una le piante prima della consegna.' },
+    { title: 'Scelte con cura', text: 'Selezioniamo le piante una per una prima di metterle in catalogo.' },
+    { title: 'Controllate prima della consegna', text: 'Verifichiamo ogni pianta prima del ritiro o della consegna.' },
     { title: 'Consiglio sincero', text: 'Ti aiutiamo a scegliere la pianta giusta per il tuo spazio.' },
   ],
-  signature: 'La famiglia Esposito',
 }
 
 export const orderSteps = [
